@@ -40,155 +40,159 @@ if (isset($_POST['generate_mp3'])) {
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     <style>
         /* ---------- GLOBAL ---------- */
-body {
-    min-height: 100vh;
-    background: radial-gradient(1200px circle at top left, #d3e2faff, #bcbcbcff);
-    color: #e5e7eb;
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont;
-}
+        body {
+            min-height: 100vh;
+            background: radial-gradient(1200px circle at top left, #d3e2faff, #bcbcbcff);
+            color: #e5e7eb;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont;
+        }
 
-/* ---------- CARD ---------- */
-.card {
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-radius: 22px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow:
-        0 30px 60px rgba(0, 0, 0, 0.6),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.04);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
+        /* ---------- CARD ---------- */
+        .card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow:
+                0 30px 60px rgba(0, 0, 0, 0.6),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
 
-.card:hover {
-    transform: translateY(-6px) scale(1.01);
-    box-shadow:
-        0 45px 90px rgba(0, 0, 0, 0.75),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-}
+        .card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow:
+                0 45px 90px rgba(0, 0, 0, 0.75),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+        }
 
-/* ---------- TEXTAREA ---------- */
-textarea {
-    background: rgba(2, 6, 23, 0.65);
-    color: #f8fafc;
-    border: 1px solid rgba(148, 163, 184, 0.25);
-    border-radius: 16px;
-    padding: 14px 16px;
-    resize: none;
-    transition: all 0.25s ease;
-}
+        /* ---------- TEXTAREA ---------- */
+        textarea {
+            background: rgba(2, 6, 23, 0.65);
+            color: #f8fafc;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 16px;
+            padding: 14px 16px;
+            resize: none;
+            transition: all 0.25s ease;
+        }
 
-textarea::placeholder {
-    color: #94a3b8;
-}
+        textarea::placeholder {
+            color: #94a3b8;
+        }
 
-textarea:focus {
-    outline: none;
-    border-color: #38bdf8;
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
-    background: rgba(2, 6, 23, 0.85);
-}
+        textarea:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+            background: rgba(2, 6, 23, 0.85);
+        }
 
-/* ---------- RANGE SLIDERS ---------- */
-input[type="range"] {
-    -webkit-appearance: none;
-    width: 100%;
-    height: 6px;
-    background: linear-gradient(90deg, #38bdf8, #818cf8);
-    border-radius: 10px;
-    outline: none;
-}
+        /* ---------- RANGE SLIDERS ---------- */
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            border-radius: 10px;
+            outline: none;
+        }
 
-input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: #020617;
-    border: 3px solid #38bdf8;
-    cursor: pointer;
-    transition: transform 0.2s ease;
-}
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #020617;
+            border: 3px solid #38bdf8;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
 
-input[type="range"]::-webkit-slider-thumb:hover {
-    transform: scale(1.15);
-}
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
 
-/* ---------- RANGE LABEL ---------- */
-.range-label {
-    font-size: 13px;
-    font-weight: 600;
-    color: #343c56ff;
-    margin-bottom: 4px;
-}
+        /* ---------- RANGE LABEL ---------- */
+        .range-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #343c56ff;
+            margin-bottom: 4px;
+        }
 
-/* ---------- BUTTONS ---------- */
-.btn {
-    border-radius: 14px;
-    padding: 10px 18px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-    transition: all 0.25s ease;
-}
+        /* ---------- BUTTONS ---------- */
+        .btn {
+            border-radius: 14px;
+            padding: 10px 18px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            transition: all 0.25s ease;
+        }
 
-.btn-success {
-    background: linear-gradient(135deg, #22c55e, #16a34a);
-    border: none;
-}
+        .btn-success {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            border: none;
+        }
 
-.btn-warning {
-    background: linear-gradient(135deg, #facc15, #eab308);
-    border: none;
-    color: #020617;
-}
+        .btn-warning {
+            background: linear-gradient(135deg, #facc15, #eab308);
+            border: none;
+            color: #020617;
+        }
 
-.btn-danger {
-    background: linear-gradient(135deg, #ef4444, #dc2626);
-    border: none;
-}
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            border: none;
+        }
 
-.btn-primary {
-    background: linear-gradient(135deg, #38bdf8, #6366f1);
-    border: none;
-}
+        .btn-primary {
+            background: linear-gradient(135deg, #38bdf8, #6366f1);
+            border: none;
+        }
 
-.btn:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.08);
-}
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
 
-/* ---------- SELECT ---------- */
-select.form-select {
-    background: rgba(255, 255, 255, 0.93);
-    color: #222a39ff;
-    border-radius: 14px;
-    border: 1px solid rgba(148, 163, 184, 0.25);
-}
+        /* ---------- SELECT ---------- */
+        select.form-select {
+            background: rgba(255, 255, 255, 0.93);
+            color: #222a39ff;
+            border-radius: 14px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+        }
 
-select.form-select:focus {
-    border-color: #818cf8;
-    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.35);
-}
+        select.form-select:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.35);
+        }
 
-/* ---------- HISTORY LIST ---------- */
-.list-group-item {
-    background: rgba(2, 6, 23, 0.6);
-    border: 1px solid rgba(148, 163, 184, 0.15);
-    color: #e5e7eb;
-    border-radius: 12px;
-    margin-bottom: 6px;
-}
+        /* ---------- HISTORY LIST ---------- */
+        .list-group-item {
+            background: rgba(2, 6, 23, 0.6);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            color: #e5e7eb;
+            border-radius: 12px;
+            margin-bottom: 6px;
+        }
 
-/* ---------- SMALL ANIMATION ---------- */
-@keyframes glow {
-    0% { box-shadow: 0 0 0 rgba(56,189,248,0); }
-    100% { box-shadow: 0 0 18px rgba(56,189,248,0.6); }
-}
+        /* ---------- SMALL ANIMATION ---------- */
+        @keyframes glow {
+            0% {
+                box-shadow: 0 0 0 rgba(56, 189, 248, 0);
+            }
 
-.btn-primary:focus {
-    animation: glow 0.6s ease-out;
-}
+            100% {
+                box-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
+            }
+        }
 
+        .btn-primary:focus {
+            animation: glow 0.6s ease-out;
+        }
     </style>
 </head>
 
@@ -241,101 +245,101 @@ select.form-select:focus {
         </div>
     </div>
 
-   <script>
-let voices = [];
-let isSpeaking = false;
+    <script>
+        let voices = [];
+        let isSpeaking = false;
 
-let words = [];
-let currentIndex = 0;
-let currentUtterance = null;
+        let words = [];
+        let currentIndex = 0;
+        let currentUtterance = null;
 
-/* ---------- LOAD VOICES ---------- */
-function loadVoices() {
-    voices = speechSynthesis.getVoices();
-    voiceSelect.innerHTML = '';
-    voices.forEach((v, i) => {
-        let opt = document.createElement('option');
-        opt.value = i;
-        opt.textContent = `${v.name} (${v.lang})`;
-        voiceSelect.appendChild(opt);
-    });
-}
-speechSynthesis.onvoiceschanged = loadVoices;
-loadVoices();
-
-/* ---------- LANGUAGE DETECT ---------- */
-function detectLang(text) {
-    return /[அ-ஔ]/.test(text) ? 'ta-IN' : 'en-US';
-}
-
-/* ---------- START SPEAK ---------- */
-function speak() {
-    const text = document.getElementById('text').value.trim();
-    if (!text) return;
-
-    speechSynthesis.cancel();
-
-    words = text.split(/\s+/);
-    currentIndex = 0;
-
-    speakFromIndex();
-}
-
-/* ---------- SPEAK FROM INDEX ---------- */
-function speakFromIndex() {
-    if (currentIndex >= words.length) {
-        isSpeaking = false;
-        return;
-    }
-
-    const chunk = words.slice(currentIndex).join(' ');
-    const utter = new SpeechSynthesisUtterance(chunk);
-
-    const selectedVoice = voices[voiceSelect.value];
-    if (selectedVoice) utter.voice = selectedVoice;
-
-    utter.lang = detectLang(chunk);
-    utter.rate = parseFloat(rate.value);
-    utter.pitch = parseFloat(pitch.value);
-    utter.volume = parseFloat(volume.value);
-
-    utter.onstart = () => isSpeaking = true;
-
-    utter.onboundary = (e) => {
-        if (e.name === 'word') {
-            currentIndex++;
+        /* ---------- LOAD VOICES ---------- */
+        function loadVoices() {
+            voices = speechSynthesis.getVoices();
+            voiceSelect.innerHTML = '';
+            voices.forEach((v, i) => {
+                let opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = `${v.name} (${v.lang})`;
+                voiceSelect.appendChild(opt);
+            });
         }
-    };
+        speechSynthesis.onvoiceschanged = loadVoices;
+        loadVoices();
 
-    utter.onend = () => {
-        isSpeaking = false;
-    };
+        /* ---------- LANGUAGE DETECT ---------- */
+        function detectLang(text) {
+            return /[அ-ஔ]/.test(text) ? 'ta-IN' : 'en-US';
+        }
 
-    currentUtterance = utter;
-    speechSynthesis.speak(utter);
-}
+        /* ---------- START SPEAK ---------- */
+        function speak() {
+            const text = document.getElementById('text').value.trim();
+            if (!text) return;
 
-/* ---------- CONTROLS ---------- */
-function pauseSpeech() {
-    speechSynthesis.pause();
-}
-
-function stopSpeech() {
-    speechSynthesis.cancel();
-    isSpeaking = false;
-    currentIndex = 0;
-}
-
-/* ---------- LIVE CHANGE WITHOUT FULL RESTART ---------- */
-['rate', 'pitch', 'volume'].forEach(id => {
-    document.getElementById(id).addEventListener('input', () => {
-        if (isSpeaking) {
             speechSynthesis.cancel();
-            speakFromIndex(); // resume from current word
+
+            words = text.split(/\s+/);
+            currentIndex = 0;
+
+            speakFromIndex();
         }
-    });
-});
-</script>
+
+        /* ---------- SPEAK FROM INDEX ---------- */
+        function speakFromIndex() {
+            if (currentIndex >= words.length) {
+                isSpeaking = false;
+                return;
+            }
+
+            const chunk = words.slice(currentIndex).join(' ');
+            const utter = new SpeechSynthesisUtterance(chunk);
+
+            const selectedVoice = voices[voiceSelect.value];
+            if (selectedVoice) utter.voice = selectedVoice;
+
+            utter.lang = detectLang(chunk);
+            utter.rate = parseFloat(rate.value);
+            utter.pitch = parseFloat(pitch.value);
+            utter.volume = parseFloat(volume.value);
+
+            utter.onstart = () => isSpeaking = true;
+
+            utter.onboundary = (e) => {
+                if (e.name === 'word') {
+                    currentIndex++;
+                }
+            };
+
+            utter.onend = () => {
+                isSpeaking = false;
+            };
+
+            currentUtterance = utter;
+            speechSynthesis.speak(utter);
+        }
+
+        /* ---------- CONTROLS ---------- */
+        function pauseSpeech() {
+            speechSynthesis.pause();
+        }
+
+        function stopSpeech() {
+            speechSynthesis.cancel();
+            isSpeaking = false;
+            currentIndex = 0;
+        }
+
+        /* ---------- LIVE CHANGE WITHOUT FULL RESTART ---------- */
+        ['rate', 'pitch', 'volume'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                if (isSpeaking) {
+                    speechSynthesis.cancel();
+                    speakFromIndex(); // resume from current word
+                }
+            });
+        });
+    </script>
 </body>
 
 </html>
